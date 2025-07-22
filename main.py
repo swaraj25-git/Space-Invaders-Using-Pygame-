@@ -1,25 +1,21 @@
 
 import pygame, sys
-
-
-"""Player requirements:
-1. show image of player
-2. move the payer
-3. constrain palyer to window
-4. shoot a laser+ recharge"""
+from player import Player
 
 
 
 
 class Game():
     def __init__(self):
-        pass
+        player_sprite = Player(((sc_width/2),sc_height),sc_width,5)
+        self.player = pygame.sprite.GroupSingle(player_sprite)
+
 
     # update all alien groups
     # draw all alien group
     def run(self):
-
-        pass
+        self.player.update()
+        self.player.draw(screen)
 
 
 
