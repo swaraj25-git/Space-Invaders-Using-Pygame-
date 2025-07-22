@@ -60,10 +60,10 @@ class Game():
         all_aliens = self.aliens.sprites()
         for alien in all_aliens:
             if alien.rect.right >= sc_width:
-                self.alien_direction = -1
+                self.alien_direction = -10
                 self.alien_move_down(2)
             elif alien.rect.left <=0:
-                self.alien_direction = 1
+                self.alien_direction = 10
                 self.alien_move_down(2)
 
     def alien_move_down(self,distance):
@@ -83,6 +83,39 @@ class Game():
             self.extra.add(Extra(choice(['right','left']),sc_width))
             self.extra_spawn_time = randint(400,800)
 
+    def collision_check(self):
+
+        #player collision
+        if self.player.sprite.lasers:
+            for laser in self.player.sprite.lasers:
+
+                if pygame.sprite.spritecollide(laser,self.blocks,True):
+                    laser.kill()
+
+                if pygame.sprite.spritecollide(laser,self.aliens,True):
+                    laser.kill()
+
+                if pygame.sprite.spritecollide(laser,self.extra,True):
+                    laser.kill()
+
+
+        #alien lasers
+        if self.alien_lasers:
+            for laser in self.alien_lasers:
+
+                if pygame.sprite.spritecollide(laser,self.blocks,True):
+                    laser.kill()
+
+                if pygame.sprite.spritecollide(laser,self.player,False):
+                    laser.kill()
+        #aliens
+        if self.aliens:
+            for alien in self.aliens:
+                pygame.sprite.spritecollide(alien,self.blocks,True)
+                if pygame.sprite.spritecollide(alien,self.player,False):
+                    pygame.quit()
+                    sys.exit()
+
 
 
 
@@ -96,6 +129,7 @@ class Game():
         self.alien_lasers.update()
         self.extra_alien_timer()
         self.extra.update()
+        self.collision_check()
 
 
 
