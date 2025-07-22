@@ -3,6 +3,8 @@ import pygame, sys
 from player import Player
 import obstacle
 from allien import Alien
+from random import choice
+from laser import Laser
 
 
 
@@ -23,7 +25,9 @@ class Game():
 
         #Alien Setup
         self.aliens = pygame.sprite.Group()
+        self.alien_lasers = pygame.sprite.Group()
         self.alien_setup(rows=6,cols=8)
+        self.alien_direction = 1
 
 
     def create_obstacle(self,x_start, y_start,offset_x ):
@@ -47,6 +51,28 @@ class Game():
                 alien_sprite = Alien(x,y)
                 self.aliens.add(alien_sprite)
 
+    def alien_position_checker(self):
+        all_aliens = self.aliens.sprites()
+        for alien in all_aliens:
+            if alien.rect.right >= sc_width:
+                self.alien_direction = -1
+                self.alien_move_down(2)
+            elif alien.rect.left <=0:
+                self.alien_direction = 1
+                self.alien_move_down(2)
+
+    def alien_move_down(self,distance):
+        if self.aliens:
+            for alien in self.aliens.sprites():
+                alien.rect.y += distance
+
+    def alien_shoot(self):
+        if self.aliens.sprites():
+            random_alien = choice(self.aliens.sprites())
+            laser_sprite = Laser(random_alien.rect.center,6,sc_height)
+            self.alien_lasers.add(laser_sprite)
+
+
 
 
 
@@ -54,10 +80,18 @@ class Game():
     # draw all alien group
     def run(self):
         self.player.update()
+        self.alien_lasers.update()
+
+
+        self.aliens.update(self.alien_direction)
+        self.alien_position_checker()
+
+
         self.player.sprite.lasers.draw(screen)
         self.player.draw(screen)
         self.blocks.draw(screen)
         self.aliens.draw(screen)
+        self.alien_lasers.draw(screen)
 
 
 
@@ -72,11 +106,17 @@ if __name__=="__main__":
     clock = pygame.time.Clock()
     game = Game()
 
+    ALIENLASER = pygame.USEREVENT +1
+    pygame.time.set_timer(ALIENLASER,800)
+
+
     while True:
         for event in pygame.event.get():
             if event.type==pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+            if event.type ==ALIENLASER:
+                game.alien_shoot()
 
         screen.fill((30,30,30))
         game.run()
