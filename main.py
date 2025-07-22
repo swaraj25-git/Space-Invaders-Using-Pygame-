@@ -11,10 +11,13 @@ class Game():
         self.player = pygame.sprite.GroupSingle(player_sprite)
 
 
+
+
     # update all alien groups
     # draw all alien group
     def run(self):
         self.player.update()
+        self.player.sprite.lasers.draw(screen)
         self.player.draw(screen)
 
 
