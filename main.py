@@ -2,9 +2,10 @@
 import pygame, sys
 from player import Player
 import obstacle
-from allien import Alien
-from random import choice
+from allien import Alien,Extra
+from random import choice,randint
 from laser import Laser
+
 
 
 
@@ -28,6 +29,10 @@ class Game():
         self.alien_lasers = pygame.sprite.Group()
         self.alien_setup(rows=6,cols=8)
         self.alien_direction = 1
+
+
+        self.extra = pygame.sprite.GroupSingle()
+        self.extra_spawn_time = randint(40,80)
 
 
     def create_obstacle(self,x_start, y_start,offset_x ):
@@ -72,6 +77,12 @@ class Game():
             laser_sprite = Laser(random_alien.rect.center,6,sc_height)
             self.alien_lasers.add(laser_sprite)
 
+    def extra_alien_timer(self):
+        self.extra_spawn_time -=1
+        if self.extra_spawn_time<=0:
+            self.extra.add(Extra(choice(['right','left']),sc_width))
+            self.extra_spawn_time = randint(400,800)
+
 
 
 
@@ -80,11 +91,13 @@ class Game():
     # draw all alien group
     def run(self):
         self.player.update()
-        self.alien_lasers.update()
-
-
         self.aliens.update(self.alien_direction)
         self.alien_position_checker()
+        self.alien_lasers.update()
+        self.extra_alien_timer()
+        self.extra.update()
+
+
 
 
         self.player.sprite.lasers.draw(screen)
@@ -92,6 +105,7 @@ class Game():
         self.blocks.draw(screen)
         self.aliens.draw(screen)
         self.alien_lasers.draw(screen)
+        self.extra.draw(screen)
 
 
 
