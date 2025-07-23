@@ -34,6 +34,11 @@ class Game():
         self.extra = pygame.sprite.GroupSingle()
         self.extra_spawn_time = randint(40,80)
 
+        #halth and score sys
+        self.lives  = 3
+        self.live_sur = pygame.image.load('./images/rocket1.png').convert_alpha()
+        self.live_x_start_pos = sc_width - (self.live_sur.get_size()[0] * 2 +20)
+
 
     def create_obstacle(self,x_start, y_start,offset_x ):
         for row_ind, row in enumerate(self.shape):
@@ -60,10 +65,10 @@ class Game():
         all_aliens = self.aliens.sprites()
         for alien in all_aliens:
             if alien.rect.right >= sc_width:
-                self.alien_direction = -10
+                self.alien_direction = -1
                 self.alien_move_down(2)
             elif alien.rect.left <=0:
-                self.alien_direction = 10
+                self.alien_direction = 1
                 self.alien_move_down(2)
 
     def alien_move_down(self,distance):
@@ -108,6 +113,10 @@ class Game():
 
                 if pygame.sprite.spritecollide(laser,self.player,False):
                     laser.kill()
+                    self.lives -=1
+                    if self.lives <= 0:
+                        pygame.quit()
+                        sys.exit()
         #aliens
         if self.aliens:
             for alien in self.aliens:
@@ -115,6 +124,11 @@ class Game():
                 if pygame.sprite.spritecollide(alien,self.player,False):
                     pygame.quit()
                     sys.exit()
+
+    def display_lives(self):
+        for live in range(self.lives - 1):
+            x = self.live_x_start_pos + (live  * self.live_sur.get_size()[0] + 10)
+            screen.blit(self.live_sur,(x,8))
 
 
 
@@ -130,6 +144,7 @@ class Game():
         self.extra_alien_timer()
         self.extra.update()
         self.collision_check()
+        self.display_lives()
 
 
 
