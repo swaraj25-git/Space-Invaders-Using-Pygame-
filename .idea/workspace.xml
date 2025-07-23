@@ -4,10 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="67a01b0c-99af-4185-aba3-2ea37f4873f1" name="Changes" comment="Added Alien">
+    <list default="true" id="67a01b0c-99af-4185-aba3-2ea37f4873f1" name="Changes" comment="Added Lives system">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/allien.py" beforeDir="false" afterPath="$PROJECT_DIR$/allien.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/player.py" beforeDir="false" afterPath="$PROJECT_DIR$/player.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -105,7 +106,39 @@
       <option name="project" value="LOCAL" />
       <updated>1753194622911</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Alien Shooting Laser">
+      <option name="closed" value="true" />
+      <created>1753196559169</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1753196559169</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Extra Alien Addded">
+      <option name="closed" value="true" />
+      <created>1753198058298</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1753198058298</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Collision">
+      <option name="closed" value="true" />
+      <created>1753205325810</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1753205325810</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Added Lives system">
+      <option name="closed" value="true" />
+      <created>1753238976989</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1753238976989</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -125,14 +158,18 @@
     <MESSAGE value="Added Laser" />
     <MESSAGE value="Laser Working" />
     <MESSAGE value="Added Alien" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added Alien" />
+    <MESSAGE value="Alien Shooting Laser" />
+    <MESSAGE value="Extra Alien Addded" />
+    <MESSAGE value="Collision" />
+    <MESSAGE value="Added Lives system" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added Lives system" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/player.py</url>
-          <line>24</line>
+          <line>27</line>
           <option name="timeStamp" value="1" />
         </line-breakpoint>
       </breakpoints>
